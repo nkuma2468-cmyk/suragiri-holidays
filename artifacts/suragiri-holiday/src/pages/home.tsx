@@ -98,7 +98,7 @@ export default function Home() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             <div className="group rounded-2xl overflow-hidden relative cursor-pointer block h-[400px]">
               <Link href="/fleet">
-                <div className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105" style={{ backgroundImage: `url('/tempo-traveller.png')` }} />
+                <div className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105" style={{ backgroundImage: `url('/vehicle-parked.jpg')` }} />
                 <div className="absolute inset-0 bg-gradient-to-t from-secondary/90 via-secondary/20 to-transparent" />
                 <div className="absolute bottom-0 left-0 p-8">
                   <h3 className="text-2xl font-bold text-white mb-2">AC Tempo Travellers</h3>
@@ -110,7 +110,7 @@ export default function Home() {
             
             <div className="group rounded-2xl overflow-hidden relative cursor-pointer block h-[400px]">
               <Link href="/fleet">
-                <div className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105" style={{ backgroundImage: `url('/tempo-traveller.png')` }} />
+                <div className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105" style={{ backgroundImage: `url('/vehicle-side.jpg')` }} />
                 <div className="absolute inset-0 bg-gradient-to-t from-secondary/90 via-secondary/20 to-transparent" />
                 <div className="absolute bottom-0 left-0 p-8">
                   <h3 className="text-2xl font-bold text-white mb-2">Non-AC Tempo Travellers</h3>
