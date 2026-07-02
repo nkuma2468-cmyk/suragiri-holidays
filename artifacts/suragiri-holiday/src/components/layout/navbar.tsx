@@ -51,9 +51,8 @@ export function Navbar() {
 
         {/* Main navigation */}
         <div className="flex h-16 items-center justify-between">
-          <Link href="/" className="flex items-center gap-2">
-            <span className="font-serif text-2xl font-bold text-foreground">Suragiri</span>
-            <span className="font-sans text-xl font-medium text-primary">Holiday</span>
+          <Link href="/" className="flex items-center">
+            <img src="/logo.jpg" alt="Suragiri Holiday" className="h-12 w-12 rounded-full object-cover" />
           </Link>
 
           {/* Desktop Nav */}

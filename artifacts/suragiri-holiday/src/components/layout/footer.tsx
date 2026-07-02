@@ -10,12 +10,15 @@ export function Footer() {
           
           {/* Brand */}
           <div className="space-y-4">
-            <div>
-              <span className="font-serif text-2xl font-bold">Suragiri</span>
-              <span className="font-sans text-xl font-medium text-primary ml-2">Holiday</span>
+            <div className="flex items-center gap-3">
+              <img src="/logo.jpg" alt="Suragiri Holiday" className="h-14 w-14 rounded-full object-cover ring-2 ring-primary/30" />
+              <div>
+                <div className="font-serif text-xl font-bold">Suragiri</div>
+                <div className="font-sans text-sm font-medium text-primary">Holiday</div>
+              </div>
             </div>
             <p className="text-secondary-foreground/70 text-sm leading-relaxed max-w-sm">
-              Your dependable transport partner across coastal Karnataka. Specializing in well-maintained tempo travellers and buses for families, pilgrimages, and corporate trips.
+              Your dependable transport partner across coastal Karnataka. Specializing in well-maintained tempo travellers for families, pilgrimages, and corporate trips.
             </p>
           </div>
 
