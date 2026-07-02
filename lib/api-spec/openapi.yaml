@@ -3,20 +3,29 @@ info:
   # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: Suragiri Holiday vehicle rental API
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: vehicles
+    description: Fleet management
+  - name: bookings
+    description: Booking management
+  - name: drivers
+    description: Driver management
+  - name: pricing
+    description: Fare and pricing
+  - name: analytics
+    description: Admin analytics
 paths:
   /healthz:
     get:
       operationId: healthCheck
       tags: [health]
       summary: Health check
-      description: Returns server health status
       responses:
         "200":
           description: Healthy
@@ -24,6 +33,332 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /vehicles:
+    get:
+      operationId: listVehicles
+      tags: [vehicles]
+      summary: List all vehicles
+      parameters:
+        - name: type
+          in: query
+          schema:
+            type: string
+        - name: ac
+          in: query
+          schema:
+            type: string
+        - name: capacity
+          in: query
+          schema:
+            type: integer
+        - name: available
+          in: query
+          schema:
+            type: string
+      responses:
+        "200":
+          description: List of vehicles
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Vehicle"
+    post:
+      operationId: createVehicle
+      tags: [vehicles]
+      summary: Add a new vehicle
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/VehicleInput"
+      responses:
+        "201":
+          description: Vehicle created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Vehicle"
+
+  /vehicles/{id}:
+    get:
+      operationId: getVehicle
+      tags: [vehicles]
+      summary: Get vehicle by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Vehicle details
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Vehicle"
+        "404":
+          description: Not found
+    patch:
+      operationId: updateVehicle
+      tags: [vehicles]
+      summary: Update a vehicle
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/VehicleUpdate"
+      responses:
+        "200":
+          description: Updated vehicle
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Vehicle"
+    delete:
+      operationId: deleteVehicle
+      tags: [vehicles]
+      summary: Delete a vehicle
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  /bookings:
+    get:
+      operationId: listBookings
+      tags: [bookings]
+      summary: List all bookings
+      parameters:
+        - name: status
+          in: query
+          schema:
+            type: string
+        - name: vehicleId
+          in: query
+          schema:
+            type: integer
+        - name: customerId
+          in: query
+          schema:
+            type: string
+      responses:
+        "200":
+          description: List of bookings
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Booking"
+    post:
+      operationId: createBooking
+      tags: [bookings]
+      summary: Create a new booking
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/BookingInput"
+      responses:
+        "201":
+          description: Booking created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Booking"
+
+  /bookings/{id}:
+    get:
+      operationId: getBooking
+      tags: [bookings]
+      summary: Get booking by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Booking details
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Booking"
+        "404":
+          description: Not found
+    patch:
+      operationId: updateBooking
+      tags: [bookings]
+      summary: Update booking status or details
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/BookingUpdate"
+      responses:
+        "200":
+          description: Updated booking
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Booking"
+
+  /drivers:
+    get:
+      operationId: listDrivers
+      tags: [drivers]
+      summary: List all drivers
+      responses:
+        "200":
+          description: List of drivers
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Driver"
+    post:
+      operationId: createDriver
+      tags: [drivers]
+      summary: Add a new driver
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/DriverInput"
+      responses:
+        "201":
+          description: Driver created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Driver"
+
+  /drivers/{id}:
+    patch:
+      operationId: updateDriver
+      tags: [drivers]
+      summary: Update driver details
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/DriverUpdate"
+      responses:
+        "200":
+          description: Updated driver
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Driver"
+
+  /fare-estimate:
+    post:
+      operationId: estimateFare
+      tags: [pricing]
+      summary: Calculate fare estimate for a trip
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/FareRequest"
+      responses:
+        "200":
+          description: Fare estimate
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FareEstimate"
+
+  /analytics/summary:
+    get:
+      operationId: getAnalyticsSummary
+      tags: [analytics]
+      summary: Get dashboard summary stats
+      responses:
+        "200":
+          description: Summary analytics
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AnalyticsSummary"
+
+  /analytics/revenue:
+    get:
+      operationId: getRevenueAnalytics
+      tags: [analytics]
+      summary: Get revenue over time
+      parameters:
+        - name: period
+          in: query
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Revenue analytics data
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/RevenueDataPoint"
+
+  /vehicles/availability:
+    post:
+      operationId: checkAvailability
+      tags: [vehicles]
+      summary: Check vehicle availability for given dates
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AvailabilityRequest"
+      responses:
+        "200":
+          description: Availability results
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/VehicleAvailability"
+
 components:
   schemas:
     HealthStatus:
@@ -34,3 +369,351 @@ components:
       required:
         - status
 
+    Vehicle:
+      type: object
+      required: [id, name, type, capacity, ac, pricePerKm, basePrice, status, photos]
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        type:
+          type: string
+          description: "tempo_traveller or bus"
+        capacity:
+          type: integer
+          description: Number of seats
+        ac:
+          type: boolean
+        pricePerKm:
+          type: number
+        basePrice:
+          type: number
+        status:
+          type: string
+          description: "available, booked, maintenance"
+        photos:
+          type: array
+          items:
+            type: string
+        description:
+          type: ["string", "null"]
+        features:
+          type: array
+          items:
+            type: string
+        registrationNumber:
+          type: ["string", "null"]
+        year:
+          type: ["integer", "null"]
+
+    VehicleInput:
+      type: object
+      required: [name, type, capacity, ac, pricePerKm, basePrice]
+      properties:
+        name:
+          type: string
+        type:
+          type: string
+        capacity:
+          type: integer
+        ac:
+          type: boolean
+        pricePerKm:
+          type: number
+        basePrice:
+          type: number
+        status:
+          type: string
+        photos:
+          type: array
+          items:
+            type: string
+        description:
+          type: string
+        features:
+          type: array
+          items:
+            type: string
+        registrationNumber:
+          type: string
+        year:
+          type: integer
+
+    VehicleUpdate:
+      type: object
+      properties:
+        name:
+          type: string
+        type:
+          type: string
+        capacity:
+          type: integer
+        ac:
+          type: boolean
+        pricePerKm:
+          type: number
+        basePrice:
+          type: number
+        status:
+          type: string
+        photos:
+          type: array
+          items:
+            type: string
+        description:
+          type: string
+        features:
+          type: array
+          items:
+            type: string
+        registrationNumber:
+          type: string
+        year:
+          type: integer
+
+    Booking:
+      type: object
+      required: [id, vehicleId, customerId, customerName, customerPhone, pickupLocation, dropLocation, pickupDate, returnDate, estimatedKm, totalAmount, status, createdAt]
+      properties:
+        id:
+          type: integer
+        vehicleId:
+          type: integer
+        vehicleName:
+          type: ["string", "null"]
+        driverId:
+          type: ["integer", "null"]
+        driverName:
+          type: ["string", "null"]
+        customerId:
+          type: string
+        customerName:
+          type: string
+        customerPhone:
+          type: string
+        customerEmail:
+          type: ["string", "null"]
+        pickupLocation:
+          type: string
+        dropLocation:
+          type: string
+        pickupDate:
+          type: string
+        returnDate:
+          type: string
+        estimatedKm:
+          type: number
+        totalAmount:
+          type: number
+        status:
+          type: string
+          description: "pending, confirmed, in_progress, completed, cancelled"
+        notes:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+
+    BookingInput:
+      type: object
+      required: [vehicleId, customerId, customerName, customerPhone, pickupLocation, dropLocation, pickupDate, returnDate, estimatedKm, totalAmount]
+      properties:
+        vehicleId:
+          type: integer
+        customerId:
+          type: string
+        customerName:
+          type: string
+        customerPhone:
+          type: string
+        customerEmail:
+          type: string
+        pickupLocation:
+          type: string
+        dropLocation:
+          type: string
+        pickupDate:
+          type: string
+        returnDate:
+          type: string
+        estimatedKm:
+          type: number
+        totalAmount:
+          type: number
+        notes:
+          type: string
+
+    BookingUpdate:
+      type: object
+      properties:
+        status:
+          type: string
+        driverId:
+          type: integer
+        notes:
+          type: string
+        totalAmount:
+          type: number
+
+    Driver:
+      type: object
+      required: [id, name, phone, licenseNumber, status]
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        phone:
+          type: string
+        licenseNumber:
+          type: string
+        status:
+          type: string
+          description: "available, on_trip, off_duty"
+        photo:
+          type: ["string", "null"]
+        experience:
+          type: ["integer", "null"]
+        rating:
+          type: ["number", "null"]
+
+    DriverInput:
+      type: object
+      required: [name, phone, licenseNumber]
+      properties:
+        name:
+          type: string
+        phone:
+          type: string
+        licenseNumber:
+          type: string
+        status:
+          type: string
+        photo:
+          type: string
+        experience:
+          type: integer
+
+    DriverUpdate:
+      type: object
+      properties:
+        name:
+          type: string
+        phone:
+          type: string
+        licenseNumber:
+          type: string
+        status:
+          type: string
+        photo:
+          type: string
+        experience:
+          type: integer
+
+    FareRequest:
+      type: object
+      required: [vehicleId, pickupLocation, dropLocation, pickupDate, returnDate, estimatedKm]
+      properties:
+        vehicleId:
+          type: integer
+        pickupLocation:
+          type: string
+        dropLocation:
+          type: string
+        pickupDate:
+          type: string
+        returnDate:
+          type: string
+        estimatedKm:
+          type: number
+
+    FareEstimate:
+      type: object
+      required: [vehicleId, baseAmount, distanceCharge, totalAmount, breakdown]
+      properties:
+        vehicleId:
+          type: integer
+        baseAmount:
+          type: number
+        distanceCharge:
+          type: number
+        peakSurcharge:
+          type: number
+        totalAmount:
+          type: number
+        breakdown:
+          type: object
+          properties:
+            days:
+              type: number
+            km:
+              type: number
+            pricePerKm:
+              type: number
+            isPeakSeason:
+              type: boolean
+          required: [days, km, pricePerKm, isPeakSeason]
+
+    AvailabilityRequest:
+      type: object
+      required: [pickupDate, returnDate]
+      properties:
+        pickupDate:
+          type: string
+        returnDate:
+          type: string
+        type:
+          type: string
+        capacity:
+          type: integer
+
+    VehicleAvailability:
+      type: object
+      required: [vehicleId, available]
+      properties:
+        vehicleId:
+          type: integer
+        available:
+          type: boolean
+
+    AnalyticsSummary:
+      type: object
+      required: [totalBookings, activeBookings, totalRevenue, totalVehicles, availableVehicles, totalDrivers, recentBookings, bookingsByStatus]
+      properties:
+        totalBookings:
+          type: integer
+        activeBookings:
+          type: integer
+        totalRevenue:
+          type: number
+        totalVehicles:
+          type: integer
+        availableVehicles:
+          type: integer
+        totalDrivers:
+          type: integer
+        recentBookings:
+          type: array
+          items:
+            $ref: "#/components/schemas/Booking"
+        bookingsByStatus:
+          type: array
+          items:
+            type: object
+            required: [status, count]
+            properties:
+              status:
+                type: string
+              count:
+                type: integer
+
+    RevenueDataPoint:
+      type: object
+      required: [period, revenue, bookings]
+      properties:
+        period:
+          type: string
+        revenue:
+          type: number
+        bookings:
+          type: integer

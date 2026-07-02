@@ -1,0 +1,20 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "kDwYqMnQRginkVouoYH9d"
+uri = "file://artifacts/suragiri-holiday/public/hero-bg.png"
+type = "image"
+title = "Coastal highway at golden hour"
+
+[[generated]]
+id = "D8n_MPEB76CVroiYu_w0R"
+uri = "file://artifacts/suragiri-holiday/public/tempo-traveller.png"
+type = "image"
+title = "White Tempo Traveller vehicle"
+
+[[generated]]
+id = "1aQcUSsIHkmktpBAMTBlj"
+uri = "file://artifacts/suragiri-holiday/public/luxury-bus.png"
+type = "image"
+title = "Modern Luxury Bus"

@@ -1,10 +1,11 @@
-# [Project name]
+# Suragiri Holiday
 
-_Replace the heading above with the project's name, and this line with one sentence describing what this app does for users._
+Vehicle rental web app for Suragiri Holiday — a tempo traveller and bus rental business based in Kinnigoli, Mangalore.
 
 ## Run & Operate
 
-- `pnpm --filter @workspace/api-server run dev` — run the API server (port 5000)
+- `pnpm --filter @workspace/api-server run dev` — run the API server (port 8080)
+- `pnpm --filter @workspace/suragiri-holiday run dev` — run the frontend (port 23398)
 - `pnpm run typecheck` — full typecheck across all packages
 - `pnpm run build` — typecheck + build all packages
 - `pnpm --filter @workspace/api-spec run codegen` — regenerate API hooks and Zod schemas from the OpenAPI spec
@@ -14,6 +15,7 @@ _Replace the heading above with the project's name, and this line with one sente
 ## Stack
 
 - pnpm workspaces, Node.js 24, TypeScript 5.9
+- Frontend: React + Vite + Tailwind CSS + shadcn/ui + wouter + Framer Motion
 - API: Express 5
 - DB: PostgreSQL + Drizzle ORM
 - Validation: Zod (`zod/v4`), `drizzle-zod`
@@ -22,15 +24,35 @@ _Replace the heading above with the project's name, and this line with one sente
 
 ## Where things live
 
-_Populate as you build — short repo map plus pointers to the source-of-truth file for DB schema, API contracts, theme files, etc._
+- `lib/api-spec/openapi.yaml` — OpenAPI contract (source of truth)
+- `lib/db/src/schema/` — Drizzle schema: `vehicles.ts`, `drivers.ts`, `bookings.ts`
+- `artifacts/api-server/src/routes/` — Express route handlers per resource
+- `artifacts/suragiri-holiday/src/` — React frontend
+- `lib/api-client-react/src/generated/` — Generated React Query hooks (do not edit)
+- `lib/api-zod/src/generated/` — Generated Zod schemas for server validation (do not edit)
 
 ## Architecture decisions
 
-_Populate as you build — non-obvious choices a reader couldn't infer from the code (3-5 bullets)._
+- OpenAPI-first: all API contracts defined in `openapi.yaml`, hooks and validators generated from it via Orval
+- Fare engine is server-side: peak season detection (weekends + specific months), distance charges, and per-day base price all computed in `/api/fare-estimate`
+- No external map API needed: contact and home pages use a Google Maps iframe embed (no key required)
+- Admin dashboard is unauthenticated for now — all admin actions on `/admin` route
+- Vehicle photos stored as string arrays in PostgreSQL (URL references)
 
 ## Product
 
-_Describe the high-level user-facing capabilities of this app once they exist._
+- **Homepage**: Hero section, fleet highlights, testimonials, contact section with Google Map embed
+- **Fleet page**: Browse all vehicles with filters (type, AC), pricing per km
+- **Book page**: Step-by-step form with live fare estimate panel (debounced)
+- **My Bookings**: Customer booking history with status badges
+- **Admin Dashboard**: KPI cards, revenue chart, fleet/driver/booking management
+- **Contact page**: Click-to-call, WhatsApp links, embedded map
+
+## Business details
+
+- Business: Suragiri Holiday
+- Location: Kinnigoli, Mangalore
+- Phones: 9845365082, 8105160620, +917760895027
 
 ## User preferences
 
@@ -38,7 +60,9 @@ _Populate as you build — explicit user instructions worth remembering across s
 
 ## Gotchas
 
-_Populate as you build — sharp edges, "always run X before Y" rules._
+- After changing `lib/db/src/schema/`, run `pnpm run typecheck:libs` before typechecking artifacts — stale lib declarations cause false TS2305 errors
+- After any OpenAPI spec change, run codegen before using updated types in frontend or backend
+- The API server bundles with esbuild; `__dirname` points to `dist/`, not `src/`
 
 ## Pointers
 

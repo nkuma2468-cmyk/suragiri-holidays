@@ -1,0 +1,36 @@
+Act as an expert Full-Stack Web Developer and UI/UX Designer. Create a modern, mobile-responsive, and feature-rich website for a tempo traveller and bus rental business named "Suragiri Holiday". 
+
+### Business Details:
+- Business Name: Suragiri Holiday
+- Location: Kinnigoli, Mangalore
+- Contact Numbers: 9845365082, 8105160620, +917760895027
+
+### Core Features & System Requirements:
+
+1. User Authentication & Customer Registration:
+   - Secure signup/login for customers using Mobile OTP or Email.
+   - Profile management where customers can save their personal details, ID proofs, and view booking history.
+
+2. Fleet & Booking Management System:
+   - Admin dashboard to add, update, and manage the order of available buses and tempo travellers (seat capacity, AC/Non-AC, vehicle photos, and live availability status).
+   - Interactive booking engine where customers can choose pickup/drop locations, select dates, choose a vehicle, and view transparent pricing.
+
+3. Dynamic Website Features:
+   - Dynamic Pricing Engine: Automatically adjust rental rates based on variables like peak seasons, weekends, total distance, and vehicle demand.
+   - Real-Time Fare & Route Calculator: Integrate with mapping APIs (like Google Maps) to instantly calculate estimated trip costs based on kilometers, tolls, and inter-state permits.
+   - Live Inventory & Calendar System: A dynamic booking calendar that updates in real-time to prevent double-bookings, showing customers exactly which vehicles are available on their selected dates.
+   - Automated Trigger Notifications: System-generated SMS, WhatsApp, and Email alerts that trigger automatically for booking confirmations, payment receipts, driver assignments, and pre-trip reminders.
+
+4. Admin Dashboard & Order Management:
+   - A comprehensive panel for the owner to see active bookings, manage customer information, assign specific drivers to vehicles, track revenue analytics, and organize the chronological order of upcoming trips.
+
+5. Contact & Support Page:
+   - Display the location (Kinnigoli, Mangalore) with an embedded Google Map.
+   - Prominently display the contact numbers: 9845365082, 8105160620, and +917760895027 with "Click to Call" and "Chat on WhatsApp" functionality.
+
+### Design & Tech Stack Preferences:
+- Modern, clean, and trustworthy UI with a travel-friendly color scheme (e.g., shades of deep blue, vibrant orange/yellow, and crisp white).
+- Built using a modern framework (like Next.js, React, or a clean WordPress/Elementor setup if no-code is preferred).
+- Ensure the site is fully optimized for mobile devices, fast loading, and SEO-friendly.
+
+Please generate the step-by-step architecture, database schema for customers and vehicle orders, and the frontend code for the homepage and booking panel.

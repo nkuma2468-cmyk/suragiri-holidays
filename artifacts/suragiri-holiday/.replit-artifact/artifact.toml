@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Suragiri Holiday"
+version = "1.0.0"
+id = "artifacts/suragiri-holiday"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 23398
+
+[services.development]
+run = "pnpm --filter @workspace/suragiri-holiday run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/suragiri-holiday", "run", "build" ]
+publicDir = "artifacts/suragiri-holiday/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "23398"
+BASE_PATH = "/"
