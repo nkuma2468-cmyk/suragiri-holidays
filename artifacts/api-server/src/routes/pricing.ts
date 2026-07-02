@@ -6,13 +6,7 @@ import { EstimateFareBody } from "@workspace/api-zod";
 
 const router = Router();
 
-function isPeakSeason(date: Date): boolean {
-  const month = date.getMonth() + 1;
-  const day = date.getDay();
-  const isPeakMonth = [1, 4, 5, 6, 10, 12].includes(month);
-  const isWeekend = day === 0 || day === 6;
-  return isPeakMonth || isWeekend;
-}
+const INCLUDED_KM_PER_DAY = 250;
 
 function daysBetween(start: string, end: string): number {
   const s = new Date(start);
@@ -38,23 +32,26 @@ router.post("/", async (req, res) => {
     const basePrice = Number(vehicle.basePrice);
     const km = body.estimatedKm;
     const days = daysBetween(body.pickupDate, body.returnDate);
-    const peak = isPeakSeason(new Date(body.pickupDate));
-    const distanceCharge = pricePerKm * km;
+
     const baseAmount = basePrice * days;
-    const peakSurcharge = peak ? (distanceCharge + baseAmount) * 0.1 : 0;
-    const totalAmount = baseAmount + distanceCharge + peakSurcharge;
+    const includedKm = INCLUDED_KM_PER_DAY * days;
+    const extraKm = Math.max(0, km - includedKm);
+    const distanceCharge = extraKm * pricePerKm;
+    const totalAmount = baseAmount + distanceCharge;
 
     res.json({
       vehicleId: body.vehicleId,
-      baseAmount: Math.round(baseAmount * 100) / 100,
-      distanceCharge: Math.round(distanceCharge * 100) / 100,
-      peakSurcharge: Math.round(peakSurcharge * 100) / 100,
-      totalAmount: Math.round(totalAmount * 100) / 100,
+      baseAmount: Math.round(baseAmount),
+      distanceCharge: Math.round(distanceCharge),
+      peakSurcharge: 0,
+      totalAmount: Math.round(totalAmount),
       breakdown: {
         days,
         km,
+        includedKm,
+        extraKm,
         pricePerKm,
-        isPeakSeason: peak,
+        isPeakSeason: false,
       },
     });
   } catch (err) {
