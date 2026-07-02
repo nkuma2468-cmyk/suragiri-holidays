@@ -122,8 +122,7 @@ export default function Book() {
     createBookingMutation.mutate({
       data: {
         vehicleId: parseInt(data.vehicleId),
-        // Hardcode a customer ID for mock
-        customerId: "cust_" + Math.random().toString(36).substr(2, 9),
+        customerId: "phone_" + data.customerPhone.replace(/\D/g, ""),
         customerName: data.customerName,
         customerPhone: data.customerPhone,
         customerEmail: data.customerEmail,
