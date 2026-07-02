@@ -38,7 +38,7 @@ export default function Fleet() {
         <div className="container mx-auto px-4">
           <h1 className="text-4xl md:text-5xl font-serif font-bold text-white mb-6">Our Fleet</h1>
           <p className="text-white/80 max-w-2xl text-lg">
-            Browse our collection of well-maintained Tempo Travellers and Buses. Each vehicle is thoroughly inspected before every journey.
+            Browse our collection of well-maintained Tempo Travellers. Each vehicle is thoroughly inspected before every journey.
           </p>
         </div>
       </div>
@@ -54,35 +54,6 @@ export default function Fleet() {
             </div>
             
             <div className="space-y-6">
-              <div className="space-y-3">
-                <h3 className="font-medium text-sm text-muted-foreground uppercase tracking-wider">Vehicle Type</h3>
-                <div className="flex flex-col gap-2">
-                  <Button 
-                    variant={filterType === "all" ? "default" : "outline"} 
-                    size="sm" 
-                    className="justify-start"
-                    onClick={() => setFilterType("all")}
-                  >
-                    All Vehicles
-                  </Button>
-                  <Button 
-                    variant={filterType === "tempo_traveller" ? "default" : "outline"} 
-                    size="sm" 
-                    className="justify-start"
-                    onClick={() => setFilterType("tempo_traveller")}
-                  >
-                    Tempo Traveller
-                  </Button>
-                  <Button 
-                    variant={filterType === "bus" ? "default" : "outline"} 
-                    size="sm" 
-                    className="justify-start"
-                    onClick={() => setFilterType("bus")}
-                  >
-                    Bus
-                  </Button>
-                </div>
-              </div>
 
               <div className="space-y-3">
                 <h3 className="font-medium text-sm text-muted-foreground uppercase tracking-wider">AC/Non-AC</h3>
@@ -146,7 +117,7 @@ export default function Fleet() {
                 <Card key={vehicle.id} className="overflow-hidden flex flex-col group border-border hover:border-primary/50 transition-colors shadow-sm hover:shadow-md">
                   <div className="h-56 relative bg-muted overflow-hidden shrink-0">
                     <img 
-                      src={vehicle.photos && vehicle.photos.length > 0 ? vehicle.photos[0] : (vehicle.type === 'bus' ? '/luxury-bus.png' : '/tempo-traveller.png')} 
+                      src={vehicle.photos && vehicle.photos.length > 0 ? vehicle.photos[0] : '/tempo-traveller.png'} 
                       alt={vehicle.name} 
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />

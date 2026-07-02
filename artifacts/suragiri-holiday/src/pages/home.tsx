@@ -27,7 +27,7 @@ export default function Home() {
             Journey with <span className="text-primary italic">Confidence</span> Across the Coast
           </h1>
           <p className="text-lg md:text-xl text-white/80 max-w-2xl mx-auto mb-10">
-            Premium tempo travellers and buses for families, pilgrimages, and corporate teams. Well-maintained vehicles driven by locals who know every road.
+            Premium tempo travellers for families, pilgrimages, and corporate teams. Well-maintained vehicles driven by locals who know every road.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link href="/book">
@@ -101,8 +101,8 @@ export default function Home() {
                 <div className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105" style={{ backgroundImage: `url('/tempo-traveller.png')` }} />
                 <div className="absolute inset-0 bg-gradient-to-t from-secondary/90 via-secondary/20 to-transparent" />
                 <div className="absolute bottom-0 left-0 p-8">
-                  <h3 className="text-2xl font-bold text-white mb-2">Tempo Travellers</h3>
-                  <p className="text-white/80 mb-4">12 to 17 seaters • AC & Non-AC available</p>
+                  <h3 className="text-2xl font-bold text-white mb-2">AC Tempo Travellers</h3>
+                  <p className="text-white/80 mb-4">12 to 17 seaters • Chilled comfort on every road</p>
                   <span className="inline-flex items-center text-primary font-medium">Explore <ArrowRight className="ml-1 h-4 w-4" /></span>
                 </div>
               </Link>
@@ -110,11 +110,11 @@ export default function Home() {
             
             <div className="group rounded-2xl overflow-hidden relative cursor-pointer block h-[400px]">
               <Link href="/fleet">
-                <div className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105" style={{ backgroundImage: `url('/luxury-bus.png')` }} />
+                <div className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105" style={{ backgroundImage: `url('/tempo-traveller.png')` }} />
                 <div className="absolute inset-0 bg-gradient-to-t from-secondary/90 via-secondary/20 to-transparent" />
                 <div className="absolute bottom-0 left-0 p-8">
-                  <h3 className="text-2xl font-bold text-white mb-2">Luxury Buses</h3>
-                  <p className="text-white/80 mb-4">30 to 45 seaters • Perfect for large groups</p>
+                  <h3 className="text-2xl font-bold text-white mb-2">Non-AC Tempo Travellers</h3>
+                  <p className="text-white/80 mb-4">12 to 17 seaters • Budget-friendly group travel</p>
                   <span className="inline-flex items-center text-primary font-medium">Explore <ArrowRight className="ml-1 h-4 w-4" /></span>
                 </div>
               </Link>
@@ -134,8 +134,8 @@ export default function Home() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {[
               { name: "Rahul Shetty", role: "Family Trip", text: "Booked an AC Tempo Traveller for a trip to Dharmasthala. The vehicle was spotlessly clean and the driver was extremely polite and drove safely." },
-              { name: "Priya D'Souza", role: "Corporate Event", text: "Suragiri Holiday handled our entire office retreat transport. Two mini-buses, perfectly coordinated. Highly recommend their services for corporate needs." },
-              { name: "Anand Bhat", role: "Pilgrimage Group", text: "Very comfortable journey. The bus was in great condition, AC worked perfectly, and they stuck to the schedule without any delays." }
+              { name: "Priya D'Souza", role: "Corporate Event", text: "Suragiri Holiday handled our entire office retreat transport. Two tempo travellers, perfectly coordinated. Highly recommend their services for corporate needs." },
+              { name: "Anand Bhat", role: "Pilgrimage Group", text: "Very comfortable journey. The tempo traveller was in great condition, AC worked perfectly, and they stuck to the schedule without any delays." }
             ].map((testimonial, i) => (
               <div key={i} className="bg-white/5 p-8 rounded-2xl border border-white/10 backdrop-blur-sm">
                 <div className="flex gap-1 text-primary mb-6">

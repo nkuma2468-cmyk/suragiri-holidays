@@ -77,7 +77,7 @@ export default function Book() {
   const selectedVehicle = vehicles?.find(v => v.id.toString() === watchedFields.vehicleId);
 
   // Debounced fare estimation
-  const debounceRef = useRef<NodeJS.Timeout>();
+  const debounceRef = useRef<NodeJS.Timeout | undefined>(undefined);
   
   useEffect(() => {
     const { vehicleId, pickupLocation, dropLocation, pickupDate, returnDate, estimatedKm } = watchedFields;
