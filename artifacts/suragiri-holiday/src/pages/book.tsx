@@ -20,7 +20,7 @@ import {
   useEstimateFare,
   useCreateBooking
 } from "@workspace/api-client-react";
-import { Car, MapPin, Calendar, User, IndianRupee, Loader2, Info, Navigation, RotateCcw, MapPinned, CreditCard } from "lucide-react";
+import { Car, MapPin, Calendar, User, IndianRupee, Loader2, Info, Navigation, RotateCcw, MapPinned } from "lucide-react";
 import { Separator } from "@/components/ui/separator";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
@@ -95,7 +95,6 @@ export default function Book() {
     query: { queryKey: getListVehiclesQueryKey({}) }
   });
 
-  const [checkingOut, setCheckingOut] = useState(false);
   const estimateFareMutation = useEstimateFare();
   const createBookingMutation = useCreateBooking();
 
@@ -197,38 +196,30 @@ export default function Book() {
       toast({ title: "Waiting for fare estimate", description: "Please wait while we calculate your fare.", variant: "destructive" });
       return;
     }
-    setCheckingOut(true);
-    try {
-      const res = await fetch("/api/stripe/create-checkout", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          vehicleId: parseInt(data.vehicleId),
-          customerId: "phone_" + data.customerPhone.replace(/\D/g, ""),
-          customerName: data.customerName,
-          customerPhone: data.customerPhone,
-          customerEmail: data.customerEmail || "",
-          pickupLocation: data.pickupLocation,
-          dropLocation: data.dropLocation,
-          pickupDate: data.pickupDate,
-          returnDate: data.returnDate,
-          estimatedKm: Number(data.estimatedKm),
-          totalAmount: fareEstimate.totalAmount,
-          vehicleName: selectedVehicle?.name || "Tempo Traveller",
-          notes: data.notes || "",
-        }),
-      });
-      const json = await res.json();
-      if (json.url) {
-        window.location.href = json.url;
-      } else {
-        toast({ title: "Payment setup failed", description: json.error || "Please try again.", variant: "destructive" });
-        setCheckingOut(false);
+    createBookingMutation.mutate({
+      data: {
+        vehicleId: parseInt(data.vehicleId),
+        customerId: "phone_" + data.customerPhone.replace(/\D/g, ""),
+        customerName: data.customerName,
+        customerPhone: data.customerPhone,
+        customerEmail: data.customerEmail,
+        pickupLocation: data.pickupLocation,
+        dropLocation: data.dropLocation,
+        pickupDate: data.pickupDate,
+        returnDate: data.returnDate,
+        estimatedKm: Number(data.estimatedKm),
+        totalAmount: fareEstimate.totalAmount,
+        notes: data.notes
       }
-    } catch {
-      toast({ title: "Network error", description: "Could not reach payment server. Please try again.", variant: "destructive" });
-      setCheckingOut(false);
-    }
+    }, {
+      onSuccess: () => {
+        toast({ title: "Booking Successful!", description: "Your vehicle has been booked. We will contact you shortly." });
+        setLocation("/bookings");
+      },
+      onError: () => {
+        toast({ title: "Booking Failed", description: "There was an error processing your booking.", variant: "destructive" });
+      }
+    });
   };
 
   return (
@@ -593,13 +584,13 @@ export default function Book() {
                   <Button
                     type="submit"
                     form="booking-form"
-                    className="w-full text-lg h-12 font-bold gap-2"
-                    disabled={checkingOut || !fareEstimate}
+                    className="w-full text-lg h-12 font-bold"
+                    disabled={createBookingMutation.isPending || !fareEstimate}
                   >
-                    {checkingOut ? (
-                      <><Loader2 className="h-5 w-5 animate-spin" /> Redirecting to Payment…</>
+                    {createBookingMutation.isPending ? (
+                      <><Loader2 className="mr-2 h-5 w-5 animate-spin" /> Processing...</>
                     ) : (
-                      <><CreditCard className="h-5 w-5" /> Pay & Book</>
+                      "Confirm Booking"
                     )}
                   </Button>
                 </CardFooter>
