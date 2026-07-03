@@ -10,6 +10,7 @@ import Fleet from "@/pages/fleet";
 import Book from "@/pages/book";
 import Bookings from "@/pages/bookings";
 import Admin from "@/pages/admin";
+import BookingConfirmed from "@/pages/booking-confirmed";
 
 
 const queryClient = new QueryClient();
@@ -23,6 +24,7 @@ function Router() {
       <Route path="/book" component={Book} />
       <Route path="/bookings" component={Bookings} />
       <Route path="/admin" component={Admin} />
+      <Route path="/booking-confirmed" component={BookingConfirmed} />
       <Route component={NotFound} />
     </Switch>
   );

@@ -212,9 +212,19 @@ export default function Book() {
         notes: data.notes
       }
     }, {
-      onSuccess: () => {
-        toast({ title: "Booking Successful!", description: "Your vehicle has been booked. We will contact you shortly." });
-        setLocation("/bookings");
+      onSuccess: (booking) => {
+        const p = new URLSearchParams({
+          name: data.customerName,
+          phone: data.customerPhone,
+          vehicle: selectedVehicle?.name || "Tempo Traveller",
+          pickup: data.pickupLocation,
+          drop: data.dropLocation,
+          pickupDate: data.pickupDate,
+          returnDate: data.returnDate,
+          total: String(fareEstimate?.totalAmount ?? ""),
+          bookingId: String(booking?.id ?? ""),
+        });
+        setLocation(`/booking-confirmed?${p.toString()}`);
       },
       onError: () => {
         toast({ title: "Booking Failed", description: "There was an error processing your booking.", variant: "destructive" });

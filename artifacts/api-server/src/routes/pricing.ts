@@ -34,7 +34,8 @@ router.post("/", async (req, res) => {
     const days = daysBetween(body.pickupDate, body.returnDate);
 
     const baseAmount = basePrice * days;
-    const includedKm = INCLUDED_KM_PER_DAY * days;
+    // 250 km/day included only for AC vehicles; non-AC charges per km from km 1
+    const includedKm = vehicle.ac ? INCLUDED_KM_PER_DAY * days : 0;
     const extraKm = Math.max(0, km - includedKm);
     const distanceCharge = extraKm * pricePerKm;
     const totalAmount = baseAmount + distanceCharge;
