@@ -133,9 +133,9 @@ export default function Home() {
           
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {[
-              { name: "Rahul Shetty", role: "Family Trip", text: "Booked an AC Tempo Traveller for a trip to Dharmasthala. The vehicle was spotlessly clean and the driver was extremely polite and drove safely." },
-              { name: "Priya D'Souza", role: "Corporate Event", text: "Suragiri Holiday handled our entire office retreat transport. Two tempo travellers, perfectly coordinated. Highly recommend their services for corporate needs." },
-              { name: "Anand Bhat", role: "Pilgrimage Group", text: "Very comfortable journey. The tempo traveller was in great condition, AC worked perfectly, and they stuck to the schedule without any delays." }
+              { name: "Rakshith", role: "Family Trip", text: "Booked an AC Tempo Traveller for a trip to Dharmasthala. The vehicle was spotlessly clean and the driver was extremely polite and drove safely." },
+              { name: "Keerthan", role: "Corporate Event", text: "Suragiri Holiday handled our entire office retreat transport. Two tempo travellers, perfectly coordinated. Highly recommend their services for corporate needs." },
+              { name: "Rathnakar", role: "Pilgrimage Group", text: "Very comfortable journey. The tempo traveller was in great condition, AC worked perfectly, and they stuck to the schedule without any delays." }
             ].map((testimonial, i) => (
               <div key={i} className="bg-white/5 p-8 rounded-2xl border border-white/10 backdrop-blur-sm">
                 <div className="flex gap-1 text-primary mb-6">
