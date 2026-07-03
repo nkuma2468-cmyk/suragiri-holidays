@@ -1,5 +1,31 @@
 import app from "./app";
 import { logger } from "./lib/logger";
+import { runMigrations } from "stripe-replit-sync";
+import { getStripeSync } from "./stripeClient";
+
+async function initStripe() {
+  const databaseUrl = process.env.DATABASE_URL;
+  if (!databaseUrl) {
+    logger.warn("DATABASE_URL not set — skipping Stripe init");
+    return;
+  }
+  try {
+    logger.info("Initializing Stripe schema...");
+    await runMigrations({ databaseUrl });
+
+    const stripeSync = await getStripeSync();
+    const webhookBase = `https://${process.env.REPLIT_DOMAINS?.split(",")[0]}`;
+    await stripeSync.findOrCreateManagedWebhook(`${webhookBase}/api/stripe/webhook`);
+
+    stripeSync.syncBackfill()
+      .then(() => logger.info("Stripe data synced"))
+      .catch((err) => logger.error({ err }, "Stripe backfill error"));
+
+    logger.info("Stripe initialized");
+  } catch (err) {
+    logger.warn({ err }, "Stripe init skipped — connect Stripe integration to enable payments");
+  }
+}
 
 const rawPort = process.env["PORT"];
 
@@ -14,6 +40,8 @@ const port = Number(rawPort);
 if (Number.isNaN(port) || port <= 0) {
   throw new Error(`Invalid PORT value: "${rawPort}"`);
 }
+
+await initStripe();
 
 app.listen(port, (err) => {
   if (err) {

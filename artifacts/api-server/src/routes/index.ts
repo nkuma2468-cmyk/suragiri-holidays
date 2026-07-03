@@ -6,6 +6,7 @@ import driversRouter from "./drivers";
 import pricingRouter from "./pricing";
 import analyticsRouter from "./analytics";
 import availabilityRouter from "./availability";
+import stripeRouter from "./stripe";
 
 const router: IRouter = Router();
 
@@ -16,5 +17,6 @@ router.use("/bookings", bookingsRouter);
 router.use("/drivers", driversRouter);
 router.use("/fare-estimate", pricingRouter);
 router.use("/analytics", analyticsRouter);
+router.use("/stripe", stripeRouter);
 
 export default router;
